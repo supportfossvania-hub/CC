@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civic Consequences</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="game-stage" class="home-open">
+    <section class="home-screen" id="home-screen">
+      <div class="home-logo">
+        <div class="brand-lockup">
+          <p class="eyebrow">Build it. Fund it. Live in it.</p>
+          <img class="brand-home-wordmark" src="./assets/branding/civic-consequences-wordmark.png" alt="Civic Consequences" />
+        </div>
+        <h1 class="brand-accessible-name">Civic Consequences</h1>
+        <p class="home-pitch">Start with one street. Every resident, business, and public decision becomes part of the city's story.</p>
+      </div>
+      <div class="save-selector panel">
+        <div class="launcher-menu" id="launcher-menu">
+          <p class="eyebrow">Mayoral office</p>
+          <h2>Choose Your Next Move</h2>
+          <button class="primary-button" id="launcher-play-button">Play</button>
+          <button id="launcher-settings-button">Settings</button>
+          <button class="danger-button" id="launcher-quit-button">Quit</button>
+        </div>
+        <div class="save-library hidden" id="save-library">
+          <div class="panel-heading"><div><p class="eyebrow">Municipal records</p><h2>Choose a City File</h2></div><button id="save-library-back-button">Back</button></div>
+          <div class="save-slot-list" id="save-slot-list"></div>
+          <button class="add-save-button hidden" id="add-save-slot-button">Add New Save Slot</button>
+          <div class="developmental-record" id="developmental-record"></div>
+        </div>
+      </div>
+    </section>
+    <div class="app-shell">
+      <aside class="sidebar left">
+        <div class="panel hero">
+          <p class="eyebrow">Mayoral command</p>
+          <img class="brand-wordmark" src="./assets/branding/civic-consequences-wordmark.png" alt="Civic Consequences" />
+          <h1 class="brand-accessible-name">Civic Consequences</h1>
+          <button class="town-name-button" id="town-name-button"><span id="town-name-label"></span><small>Rename municipality</small></button>
+        </div>
+
+        <nav class="panel game-menu" id="game-menu">
+          <button class="menu-button inspect-menu-button" data-panel="inspect"><span>Inspect</span><small>Sites & buildings</small></button>
+          <button class="menu-button active" data-panel="build"><span>Build</span><small>Roads & zoning</small></button>
+          <button class="menu-button" data-panel="growth"><span>Growth</span><small>Goals & upgrades</small></button>
+          <button class="menu-button" data-panel="finance"><span>Finance</span><small>Taxes & lending</small></button>
+          <button class="menu-button" data-panel="city"><span>City Hall</span><small>Data & events</small></button>
+        </nav>
+
+        <div class="panel menu-panel" data-menu-panel="build">
+          <h2>Build Tools</h2>
+          <div class="build-categories" id="build-categories">
+            <button class="active" data-build-category="zoning">Roads &amp; Zones</button>
+            <button data-build-category="electricity">Electricity</button>
+            <button data-build-category="plumbing">Plumbing</button>
+            <button data-build-category="services">Services</button>
+          </div>
+          <div class="tool-grid" id="tool-grid"></div>
+          <div class="zone-legend"><span class="res-dot">R</span><span class="com-dot">C</span><span class="ind-dot">I</span><small>With no tool selected, click any site for its development report.</small></div>
+          <div class="expansion-card">
+            <div><strong>Town Limits</strong><small id="land-summary"></small></div>
+            <button id="expand-town-button"><span>Buy Expansion</span><small id="expansion-cost-label"></small></button>
+          </div>
+        </div>
+
+        <div class="panel menu-panel growth-panel hidden" data-menu-panel="growth">
+          <div class="panel-heading"><div><p class="eyebrow">Mayor's agenda</p><h2>Grow the Settlement</h2></div><span class="rank-badge" id="rank-badge">Rank 1</span></div>
+          <p class="panel-intro">Complete one clear objective at a time, collect development grants, then reinvest in permanent town upgrades.</p>
+          <div class="goal-list" id="goal-list"></div>
+          <h3>Town Upgrades</h3>
+          <div class="upgrade-list" id="upgrade-list"></div>
+        </div>
+
+        <div class="panel menu-panel hidden" data-menu-panel="finance">
+          <div class="panel-heading"><div><p class="eyebrow">Treasury</p><h2>Finance Center</h2></div><span class="credit-badge" id="credit-badge"></span></div>
+          <div id="finance-summary" class="finance-summary"></div>
+          <div class="policy-block">
+            <p class="microcopy"><strong>Municipal tax notice.</strong> Property tax follows completed taxable property value. Local sales tax applies only to commercial taxable sales.</p>
+            <label>Property-tax millage <strong id="household-tax-label"></strong><input id="household-tax-input" type="range" min="4" max="24" step="1" /></label>
+            <label>Local sales tax <strong id="business-tax-label"></strong><input id="business-tax-input" type="range" min="0" max="5" step="0.5" /></label>
+            <button id="apply-tax-button">Adopt fiscal-year rates</button>
+          </div>
+          <h3>Municipal Lending</h3>
+          <div id="loan-products" class="loan-products"></div>
+          <h3>Active Debt</h3>
+          <div id="active-loans" class="active-loans"></div>
+        </div>
+
+        <div class="panel menu-panel hidden" data-menu-panel="city">
+          <div class="panel-heading"><div><p class="eyebrow">Public record</p><h2>City Hall</h2></div></div>
+          <div id="city-vitals" class="city-vitals"></div>
+          <div id="city-policy-controls" class="policy-block"></div>
+          <button id="save-button" class="hidden">Save Slot</button><button id="load-button" class="hidden">Load Slot</button>
+          <button class="danger-button" id="new-game-button">Found a new town</button>
+          <p class="microcopy" id="status-line">No save loaded.</p>
+        </div>
+
+      </aside>
+
+      <main class="center-stage">
+        <div class="topbar">
+          <div class="town-wordmark"><div><span id="town-wordmark"></span><small id="mayor-status">MAYORAL OPERATIONS</small></div></div>
+          <div class="stat-pill"><span>Date</span><strong id="date-label"></strong></div>
+          <div class="stat-pill"><span>Population</span><strong id="population-label"></strong><small id="population-capacity-label"></small></div>
+          <div class="stat-pill funds-pill"><span>Treasury</span><strong id="funds-label"></strong><small id="income-rate-label">+$0 last month</small></div>
+        </div>
+        <div class="map-frame">
+          <canvas id="city-canvas" width="1080" height="720"></canvas>
+          <div class="panel map-inspector hidden" id="tile-inspector-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Site report</p><h2>Inspection</h2></div><button id="tile-inspector-close" aria-label="Close inspection">×</button></div>
+            <div id="tile-inspector" class="inspector empty">Select a tile on the map.</div>
+          </div>
+          <div class="map-toolbar">
+            <button id="zoom-out-button" aria-label="Zoom out">−</button>
+            <span id="zoom-label">100%</span>
+            <button id="zoom-in-button" aria-label="Zoom in">+</button>
+          </div>
+          <div class="map-hint">Choose Inspect to review sites • drag empty map space to pan</div>
+        </div>
+        <div class="simulation-dock"><div class="time-controls" id="time-controls"></div></div>
+      </main>
+
+    </div>
+
+    <div class="status-toast" id="status-toast">Fresh city created.</div>
+    <div class="top-reminder hidden" id="top-reminder" role="status" aria-live="polite"></div>
+    <div class="public-comment-popup hidden" id="public-comment-popup"><strong id="public-comment-author"></strong><span id="public-comment-text"></span></div>
+
+    <div class="modal-backdrop hidden" id="town-modal">
+      <form class="modal-card" id="town-form">
+        <p class="eyebrow">Municipal charter</p><h2>Name your town</h2>
+        <p>Choose the name shown on city records, saves, and the mayoral dashboard. The seed creates the same terrain on any device running this game version.</p>
+        <input id="town-name-input" maxlength="32" autocomplete="off" placeholder="Town name" />
+        <label>World seed<input id="town-seed-input" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Leave blank for a new random seed" /></label>
+        <details class="new-town-rules"><summary>Game rules &amp; settings</summary><p>These rules apply only to this new save and cannot be changed later.</p><label class="toggle-row"><input id="rule-infinite-money" type="checkbox"> Infinite municipal funds</label><label class="toggle-row"><input id="rule-unlock-everything" type="checkbox"> Unlock all construction tools</label><label class="toggle-row"><input id="rule-lock-residents" type="checkbox"> Prevent resident move-outs</label></details>
+        <div class="button-row"><button type="button" id="town-cancel-button">Cancel</button><button type="submit" class="primary-button">Confirm name</button></div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop hidden" id="generation-modal" aria-live="polite">
+      <section class="modal-card generation-card">
+        <p class="eyebrow">Survey office</p>
+        <h2>Generating your municipality</h2>
+        <p id="generation-status">Reading the town seed and surveying the first district.</p>
+        <div class="generation-progress"><span></span></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settings-modal">
+      <form class="modal-card settings-card" id="settings-form">
+        <div class="panel-heading"><div><p class="eyebrow">Display</p><h2>Settings</h2></div><button type="button" id="settings-close-button">×</button></div>
+        <label>Window mode<select id="display-mode-input"><option value="fullscreen">Fullscreen</option><option value="borderless">Borderless fullscreen</option><option value="windowed">Windowed</option></select></label>
+        <label>Resolution<select id="display-resolution-input"><option value="1280x720">1280 × 720</option><option value="1280x800">1280 × 800</option><option value="1366x768">1366 × 768</option><option value="1440x900">1440 × 900</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option><option value="1920x1200">1920 × 1200</option><option value="2560x1080">2560 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3440x1440">3440 × 1440</option><option value="3840x2160">3840 × 2160</option></select></label>
+        <label class="toggle-row"><input id="tutorial-enabled-input" type="checkbox" checked> Show contextual tutorials</label>
+        <p class="microcopy">Windowed mode uses a fixed standard resolution so the game layout remains intact. Fullscreen is the default; borderless fills the display without normal window chrome.</p>
+        <button type="submit" class="primary-button">Apply Display Settings</button>
+      </form>
+    </div>
+
+    <div class="modal-backdrop hidden" id="exit-menu-modal">
+      <section class="modal-card exit-menu-card" aria-labelledby="exit-menu-title">
+        <p class="eyebrow">Civic Consequences</p><h2 id="exit-menu-title">Pause Menu</h2>
+        <p>Progress is saved automatically. You can resume, adjust display settings, or close the game.</p>
+        <div class="exit-menu-actions"><button class="primary-button" id="exit-resume-button">Resume</button><button id="exit-settings-button">Settings</button><button class="danger-button" id="exit-quit-button">Quit to Main Menu</button></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="role-modal">
+      <form class="modal-card role-card" id="role-form">
+        <div class="panel-heading"><div><p class="eyebrow" id="role-type-label">Civic voice</p><h2 id="role-name-label">Resident</h2></div><button type="button" id="role-close-button">×</button></div>
+        <div class="role-transcript" id="role-transcript"></div>
+        <label>Ask directly<input id="role-question-input" maxlength="400" placeholder="What's wrong with this town?" /></label>
+        <button type="submit" class="primary-button" id="role-ask-button">Ask</button>
+      </form>
+    </div>
+
+    <div class="modal-backdrop hidden" id="speed-warning-modal">
+      <div class="modal-card warning-card">
+        <p class="eyebrow">High-speed simulation</p><h2>Run the city this fast?</h2>
+        <p>High speed advances several game days each second. It accelerates construction, taxes, debt payments, outages, and move-outs together. Pause first if you need to react to a financial or service problem.</p>
+        <div class="warning-strip"><strong>Before you accelerate</strong><span>Check utilities • cash reserve • debt payment • monthly balance</span></div>
+        <div class="button-row"><button id="speed-warning-cancel-button">Stay at current speed</button><button class="primary-button" id="speed-warning-confirm-button">Continue at high speed</button></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="land-overview-modal">
+      <section class="modal-card land-overview-card" aria-labelledby="land-overview-title">
+        <div class="panel-heading"><div><p class="eyebrow">Municipal land office</p><h2 id="land-overview-title">Land Overview</h2></div><button id="land-overview-close" aria-label="Close land overview">×</button></div>
+        <p class="microcopy">Survey an adjacent district to make it available. Then acquire dry plots touching your current boundary. Other districts remain connected terrain, but cannot be purchased until access reaches them.</p>
+        <div class="land-overview-key"><span class="owned">Owned</span><span class="surveyed">Surveyed</span><span class="available">Available</span><span class="locked">Out of reach</span></div>
+        <div id="land-overview-grid" class="land-overview-grid"></div>
+        <p class="microcopy" id="land-overview-detail"></p>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="delete-save-modal">
+      <div class="modal-card warning-card">
+        <p class="eyebrow">City records</p><h2>Delete this city file?</h2>
+        <p id="delete-save-copy">This permanently removes the selected local save file.</p>
+        <div class="button-row"><button id="delete-save-cancel-button">Keep file</button><button class="danger-button" id="delete-save-confirm-button">Delete permanently</button></div>
+      </div>
+    </div>
+
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

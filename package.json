@@ -1,0 +1,33 @@
+{
+  "name": "civic-consequences",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Civic Consequences: a low-art city-builder and life-sim desktop prototype.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "brand:electron": "node tools/brand-electron-dev.mjs",
+    "sync:discord-aseprite": "node tools/sync-discord-aseprite-assets.mjs",
+    "render:aseprite-previews": "node tools/render-aseprite-previews.mjs",
+    "import:local-aseprite": "node tools/import-local-aseprite-assets.mjs",
+    "verify:aseprite-assets": "node tools/stage-verify-aseprite-assets.mjs",
+    "prestart": "npm run brand:electron",
+    "postinstall": "npm run brand:electron",
+    "start": "electron .",
+    "start:release": "CIVIC_CONSEQUENCES_PRESENCE_MODE=release electron .",
+    "smoke": "electron . --smoke-test",
+    "test": "npm run stress && node tests/gameClock.mjs && node tests/tripDecisions.mjs",
+    "preview:roads": "electron tools/preview-normal-roads.cjs",
+    "preview:traffic": "electron tools/preview-normal-roads.cjs traffic",
+    "grant:development": "node tests/grantDevelopmentalTesting.mjs",
+    "stress": "node tests/gridPath.mjs && node tests/directionFoundations.mjs && node tests/seedGeneration.mjs && node tests/landAcquisition.mjs && node tests/earlyGameBalance.mjs && node tests/trafficBalance.mjs && node tests/trafficMotion.mjs && node tests/populatedAudit.mjs && node tests/residentVoice.mjs && node tests/environmentOpinions.mjs && node tests/civicIntelligence.mjs && node tests/progressionUtilitiesCrime.mjs && node tests/unlockBoundaries.mjs && node tests/fiscalLedger.mjs && node tests/stress.mjs"
+  },
+  "devDependencies": {
+    "ase-parser": "^0.0.19",
+    "electron": "^34.2.0",
+    "pngjs": "^7.0.0"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1"
+  }
+}

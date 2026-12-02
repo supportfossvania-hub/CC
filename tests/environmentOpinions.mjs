@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { BUILDING_TYPES } from '../src/core/constants.js';
+import { getPersonalSignals, residentRoleReply, isGroundedResidentText } from '../src/sim/residentVoice.js';
+
+const citizen = { id: 'resident', homeBuildingId: 'home', age: 70, lifeStage: 'elder', happiness: 80 };
+const home = { id: 'home', x: 5, y: 5, hasPower: true, hasWater: true, hasSewage: true, waterContaminated: true };
+const factory = { id: 'factory', type: BUILDING_TYPES.FACTORY, x: 6, y: 5 };
+const world = { day: 1, buildings: { home, factory }, households: {}, businesses: {} };
+assert.ok(!getPersonalSignals(world, citizen).positives.some(signal => signal.id === 'utilities'));
+assert.match(residentRoleReply(world, citizen, 'How is your water?'), /safe drinking water/);
+assert.match(residentRoleReply(world, citizen, 'What about factory noise?'), /less factory noise/);
+home.waterContaminated = false;
+factory.x = 30;
+assert.ok(getPersonalSignals(world, citizen).positives.some(signal => signal.id === 'utilities'));
+assert.equal(isGroundedResidentText(world, citizen, 'The water at home is unsafe to drink.'), false);
+assert.equal(isGroundedResidentText(world, citizen, 'The factory noise near my home is too loud.'), false);
+home.hasPower = false;
+assert.equal(residentRoleReply(world, citizen, 'Is your drinking water safe?'), 'The water at home is working.');
+assert.equal(residentRoleReply(world, citizen, 'What about factory noise?'), "It's quiet where I live.");
+console.log('Environmental opinions reflect water safety and nearby factory noise.');

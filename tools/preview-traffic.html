@@ -1,0 +1,20 @@
+<!doctype html>
+<html><body style="margin:0"><canvas style="width:1000px;height:720px"></canvas>
+<script type="module">
+import { createPopulatedFixture } from '../tests/populatedFixture.mjs';
+import { createMapRenderer } from '../src/ui/renderer.js';
+const world = createPopulatedFixture();
+const route = Array.from({length:15}, (_, index) => ({ x:25+index, y:16 }));
+world.traffic.journeys = [6,2,0].map((elapsedSeconds,index) => ({
+  id:`preview-${index}`, route, elapsedSeconds, sprite:index+2,
+  trafficRules:{ originHoldSeconds:1, destinationHoldSeconds:30, homeHoldSeconds:30, speedTilesPerSecond:index===0?.3:.6, side:'right' },
+}));
+const pending = [];
+const NativeImage = window.Image;
+window.Image = class extends NativeImage { constructor() { super(); pending.push(this); } };
+const renderer = createMapRenderer(document.querySelector('canvas'), {world});
+await Promise.all(pending.map(image => image.decode()));
+for(let frame=0;frame<100;frame++) renderer.advanceTraffic(.1);
+renderer.render();
+window.previewReady = true;
+</script></body></html>

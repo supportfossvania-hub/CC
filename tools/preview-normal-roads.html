@@ -1,0 +1,31 @@
+<!doctype html>
+<html><body style="margin:0;background:#5c9f45"><canvas width="1000" height="720"></canvas>
+<script type="module">
+import { drawNormalRoadCorner } from '../src/ui/road-art.js';
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+ctx.fillStyle = '#5c9f45'; ctx.fillRect(0,0,1000,720);
+const images = await Promise.all(['road-tile', 'road-corner'].map(name => new Promise(resolve => {
+  const image = new Image(); image.onload = () => resolve(image);
+  image.src = `../assets/roads/source-rendered/${name}.png`;
+})));
+const size = 64;
+function network(points, ox, oy) {
+  const keys = new Set(points.map(p => p.join(',')));
+  for (const [x,y] of points) {
+    const n=keys.has(`${x},${y-1}`), e=keys.has(`${x+1},${y}`), s=keys.has(`${x},${y+1}`), w=keys.has(`${x-1},${y}`);
+    const cx=ox+x*size+size/2, cy=oy+y*size+size/2;
+    if ((n||s)&&(w||e) && [n,e,s,w].filter(Boolean).length===2) {
+      drawNormalRoadCorner(ctx,images[1],cx,cy,size,n&&w?Math.PI/2:n&&e?Math.PI:s&&e?Math.PI*1.5:0);
+    } else {
+      ctx.save(); ctx.translate(cx,cy); if(w||e)ctx.rotate(Math.PI/2);
+      ctx.drawImage(images[0],-size*153/239/2,-size/2,size*153/239,size);ctx.restore();
+    }
+  }
+}
+network([[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]],50,50);
+network([[0,0],[1,0],[2,0],[2,1],[3,1],[3,2],[4,2],[4,3]],520,50);
+network([[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2],[0,3],[0,4],[1,4],[2,4],[3,4],[4,4]],50,370);
+window.previewReady = true;
+</script></body></html>
